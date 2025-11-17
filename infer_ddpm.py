@@ -1,7 +1,7 @@
 import torch
 from model import DiT
 from ddpm import DDPM
-import cv2
+from torchvision.utils import save_image
 import os
 
 
@@ -144,20 +144,17 @@ def infer_ddpm(
                     progress=True
                 )
 
-            # 后处理：[-1, 1] -> [0, 255]
+            # 后处理：[-1, 1] -> [0, 1]
             x_0 = x_0[0]  # 去掉batch维度
             x_0 = (x_0 + 1.0) / 2.0  # [-1, 1] -> [0, 1]
             x_0 = x_0.clamp(0, 1)
-            img = x_0.detach().cpu().numpy()
-            img = img[0] * 255
-            img = img.astype('uint8')
             
-            # 保存图片，如果是条件生成，在文件名中包含标签信息
+            # 保存图片（使用torchvision，避免NumPy版本冲突）
             if y_list[i] is not None:
                 filename = f'{i}_class{y_list[i]}.png'
             else:
                 filename = f'{i}.png'
-            cv2.imwrite(os.path.join(save_path, filename), img)
+            save_image(x_0, os.path.join(save_path, filename))
             print(f'  已保存: {os.path.join(save_path, filename)}')
     
     print("=" * 80)

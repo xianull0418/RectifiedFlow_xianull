@@ -1,26 +1,10 @@
-# DiT模型参数
-img_size: 28
-patch_size: 4
-hidden_size: 256  # Transformer隐藏层维度，可选: 128(小), 256(中), 512(大)
-depth: 6  # Transformer层数，可选: 4(小), 6(中), 12(大)
-num_heads: 8  # 注意力头数
-mlp_ratio: 4.0  # MLP隐藏层维度比例
-num_classes: 10  # MNIST有10个类别
-learn_sigma: False  # Rectified Flow不需要学习方差
-
-# 训练参数
-epochs: 20
-batch_size: 128  # 根据显存调整
-lr: 1.0e-4  # 学习率
-weight_decay: 0.0  # 权重衰减
-lr_scheduler: 'cosine'  # 学习率调度器: 'step' 或 'cosine'
-lr_adjust_epoch: 50  # StepLR的调整周期
-
-# 训练控制
-batch_print_interval: 100  # 打印间隔，以batch为单位
-checkpoint_save_interval: 5  # 模型保存间隔，以epoch为单位
-save_path: './checkpoints'  # 模型保存路径
-use_cfg: True  # 是否使用Classifier-free Guidance训练条件生成
-
-# 设备
-device: 'cuda'  # 'cuda', 'cpu', 'mps'(MacBook)
+base_channels: 64  # base_channels大一些有好处
+epochs: 20 # 训练多少个epoch
+batch_size: 16  # batch_size小一些
+lr_adjust_epoch: 50 # 学习率调整的epoch
+batch_print_interval: 100 # 打印间隔，以batch为单位
+checkpoint_save_interval: 5 # 模型保存间隔，以epoch为单位
+save_path: './checkpoints/cfg'  # 模型保存路径
+use_cfg: False  # 是否使用classifier-free guidance，开启条件生成
+device: 'cuda' # cuda、cpu、mps(only macbook)
+ 
